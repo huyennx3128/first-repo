@@ -15,7 +15,7 @@ Here is my python source code for Flappy Bird - a clone of the classic arcade ga
 In order to play this game, you need to install Python and Pygame on your computer. When the game starts, you will control a bird, guiding it through gaps between green pipes. Each successfully passed pipe earns 1 point. The game ends if the bird collides with a pipe or hits the ground.
 
 **Controls:**
-* Press **Spacebar** or **Up Arrow** to flap your wings and fly up.
+* Press **Spacebar** to flap your wings and fly up.
 
 ## Installation
 
