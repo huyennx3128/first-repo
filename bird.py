@@ -1,23 +1,32 @@
 import pygame
 import math
+from pathlib import Path
 from time import sleep
 from random import randint
+
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+AUDIO_DIR = ASSETS_DIR / "audios"
+BACKGROUND_DIR = ASSETS_DIR / "backgrounds"
+BIRD_DIR = ASSETS_DIR / "bird_images"
+MESSAGE_DIR = ASSETS_DIR / "messages"
+NUMBER_DIR = ASSETS_DIR / "number_images"
+PIPE_DIR = ASSETS_DIR / "pipes"
 
 pygame.init()
 
 # Chèn nhạc
 pygame.mixer.init()
-flap_wing = pygame.mixer.Sound("wing.wav")
-change_tab = pygame.mixer.Sound("swoosh.wav")
-earn_point = pygame.mixer.Sound("point.wav")
-hit = pygame.mixer.Sound("hit.wav")
-die = pygame.mixer.Sound("die.wav")
+flap_wing = pygame.mixer.Sound(AUDIO_DIR / "wing.wav")
+change_tab = pygame.mixer.Sound(AUDIO_DIR / "swoosh.wav")
+earn_point = pygame.mixer.Sound(AUDIO_DIR / "point.wav")
+hit = pygame.mixer.Sound(AUDIO_DIR / "hit.wav")
+die = pygame.mixer.Sound(AUDIO_DIR / "die.wav")
 
 #Lưu kết quả
 def get_high_score():
     try:
         # Mở file ở chế độ đọc (read)
-        with open("highscore.txt", "r") as f:
+        with open(ASSETS_DIR / "highscore.txt", "r") as f:
             return int(f.read())
     except:
         # Nếu file chưa tồn tại hoặc lỗi, trả về 0
@@ -25,7 +34,7 @@ def get_high_score():
 
 def save_high_score(new_high_score):
     # Mở file ở chế độ ghi (write) để lưu điểm mới
-    with open("highscore.txt", "w") as f:
+    with open(ASSETS_DIR / "highscore.txt", "w") as f:
         f.write(str(new_high_score))
 
 def check(circle_pos, circle_radius, rect):
@@ -44,7 +53,7 @@ def check(circle_pos, circle_radius, rect):
   
 screen = pygame.display.set_mode((400,600))
 pygame.display.set_caption("FLAPPY BIRD")
-icon_img = pygame.image.load("flappy_bird_icon.png")
+icon_img = pygame.image.load(BIRD_DIR / "flappy_bird_icon.png")
 pygame.display.set_icon(icon_img)
 
 
@@ -73,45 +82,45 @@ tube2_d = randint(8,23)*10
 tube2_x = 600
 tube3_d = randint(8,23)*10
 tube3_x = 800
-tubeup_img_raw = pygame.image.load("pipe-green2.png")
+tubeup_img_raw = pygame.image.load(PIPE_DIR / "pipe-green2.png")
 tubeup1_img = pygame.transform.scale(tubeup_img_raw, (TUBE_WIDTH,tube1_d))
 tubeup2_img = pygame.transform.scale(tubeup_img_raw, (TUBE_WIDTH,tube2_d))
 tubeup3_img = pygame.transform.scale(tubeup_img_raw, (TUBE_WIDTH,tube3_d))
 
-tubedown_img_raw = pygame.image.load("pipe-green1.png")
+tubedown_img_raw = pygame.image.load(PIPE_DIR / "pipe-green1.png")
 tubeup1_op_img = pygame.transform.scale(tubedown_img_raw, (TUBE_WIDTH,470 - (tube1_d + TUBE_GAP)))
 tubeup2_op_img = pygame.transform.scale(tubedown_img_raw, (TUBE_WIDTH,470 - (tube2_d + TUBE_GAP)))
 tubeup3_op_img = pygame.transform.scale(tubedown_img_raw, (TUBE_WIDTH,470 - (tube3_d + TUBE_GAP)))
 #Dau ong
-headpipeup_img_raw = pygame.image.load("head-pipe1.png")
+headpipeup_img_raw = pygame.image.load(PIPE_DIR / "head-pipe1.png")
 headpipeup_img = pygame.transform.scale(headpipeup_img_raw, (HEAD_TUBE_LENGTH,HEAD_TUBE_WIDTH))
 
-headpipedown_img_raw = pygame.image.load("head-pipe2.png")
+headpipedown_img_raw = pygame.image.load(PIPE_DIR / "head-pipe2.png")
 headpipedown_img = pygame.transform.scale(headpipedown_img_raw, (HEAD_TUBE_LENGTH,HEAD_TUBE_WIDTH))
 
 # background
-backday_img_raw = pygame.image.load("background-day.png")
+backday_img_raw = pygame.image.load(BACKGROUND_DIR / "background-day.png")
 backday_img = pygame.transform.scale(backday_img_raw, (400,600))
-backnight_img_raw = pygame.image.load("background-night.png")
+backnight_img_raw = pygame.image.load(BACKGROUND_DIR / "background-night.png")
 backnight_img = pygame.transform.scale(backnight_img_raw, (400,600))
-base_img_raw = pygame.image.load("base.png")
+base_img_raw = pygame.image.load(BACKGROUND_DIR / "base.png")
 base_img = pygame.transform.scale(base_img_raw, (400,130))
 base1_x = 0
 base2_x = 400
 base3_x = 800
-mess_img_raw = pygame.image.load("message.png")
+mess_img_raw = pygame.image.load(MESSAGE_DIR / "message.png")
 mess_img = pygame.transform.scale(mess_img_raw, (200,295))
-prompt_img_raw = pygame.image.load("prompt.png")
+prompt_img_raw = pygame.image.load(MESSAGE_DIR / "prompt.png")
 prompt_img = pygame.transform.scale(prompt_img_raw, (290,50))
 # Map 
 day = 1
 
 # Ve chim
-birdmid_img_raw = pygame.image.load("yellowbird-midflap.png")
+birdmid_img_raw = pygame.image.load(BIRD_DIR / "yellowbird-midflap.png")
 birdmid_img = pygame.transform.scale(birdmid_img_raw, (35,28))
-birdup_img_raw = pygame.image.load("yellowbird-upflap.png")
+birdup_img_raw = pygame.image.load(BIRD_DIR / "yellowbird-upflap.png")
 birdup_img = pygame.transform.scale(birdup_img_raw, (35,28))
-birddown_img_raw = pygame.image.load("yellowbird-downflap.png")
+birddown_img_raw = pygame.image.load(BIRD_DIR / "yellowbird-downflap.png")
 birddown_img = pygame.transform.scale(birddown_img_raw, (35,28))
 bird_x = 125
 bird_y = 260
@@ -122,16 +131,16 @@ Gravity = 2 # gia tốc
 # Điểm số
 score = 0
 best_score = get_high_score()
-khong_img_raw = pygame.image.load("0.png")
-mot_img_raw = pygame.image.load("1.png")
-hai_img_raw = pygame.image.load("2.png")
-ba_img_raw = pygame.image.load("3.png")
-bon_img_raw = pygame.image.load("4.png")
-nam_img_raw = pygame.image.load("5.png")
-sau_img_raw = pygame.image.load("6.png")
-bay_img_raw = pygame.image.load("7.png")
-tam_img_raw = pygame.image.load("8.png")
-chin_img_raw = pygame.image.load("9.png")
+khong_img_raw = pygame.image.load(NUMBER_DIR / "0.png")
+mot_img_raw = pygame.image.load(NUMBER_DIR / "1.png")
+hai_img_raw = pygame.image.load(NUMBER_DIR / "2.png")
+ba_img_raw = pygame.image.load(NUMBER_DIR / "3.png")
+bon_img_raw = pygame.image.load(NUMBER_DIR / "4.png")
+nam_img_raw = pygame.image.load(NUMBER_DIR / "5.png")
+sau_img_raw = pygame.image.load(NUMBER_DIR / "6.png")
+bay_img_raw = pygame.image.load(NUMBER_DIR / "7.png")
+tam_img_raw = pygame.image.load(NUMBER_DIR / "8.png")
+chin_img_raw = pygame.image.load(NUMBER_DIR / "9.png")
 
 khong_img = pygame.transform.scale(khong_img_raw, (24,36))
 mot_img = pygame.transform.scale(mot_img_raw, (16,36))
@@ -146,16 +155,16 @@ chin_img = pygame.transform.scale(chin_img_raw, (24,36))
 
 number_images = [khong_img, mot_img, hai_img, ba_img, bon_img, nam_img, sau_img, bay_img, tam_img, chin_img]
 
-khong_s_img_raw = pygame.image.load("number_small_0.png")
-mot_s_img_raw = pygame.image.load("number_small_1.png")
-hai_s_img_raw = pygame.image.load("number_small_2.png")
-ba_s_img_raw = pygame.image.load("number_small_3.png")
-bon_s_img_raw = pygame.image.load("number_small_4.png")
-nam_s_img_raw = pygame.image.load("number_small_5.png")
-sau_s_img_raw = pygame.image.load("number_small_6.png")
-bay_s_img_raw = pygame.image.load("number_small_7.png")
-tam_s_img_raw = pygame.image.load("number_small_8.png")
-chin_s_img_raw = pygame.image.load("number_small_9.png")
+khong_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_0.png")
+mot_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_1.png")
+hai_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_2.png")
+ba_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_3.png")
+bon_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_4.png")
+nam_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_5.png")
+sau_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_6.png")
+bay_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_7.png")
+tam_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_8.png")
+chin_s_img_raw = pygame.image.load(NUMBER_DIR / "number_small_9.png")
 
 khong_s_img = pygame.transform.scale(khong_s_img_raw, (12,18))
 mot_s_img = pygame.transform.scale(mot_s_img_raw, (8,18))
@@ -185,12 +194,12 @@ k_hit = 1
 k_wing = 1
 
 # End game
-game_over_img = pygame.image.load("gameover.png")
-panel_score_img_raw = pygame.image.load("panel_score.png")
+game_over_img = pygame.image.load(MESSAGE_DIR / "gameover.png")
+panel_score_img_raw = pygame.image.load(BACKGROUND_DIR / "panel_score.png")
 panel_score_img = pygame.transform.scale(panel_score_img_raw, (260,130))
-medal_bronze_img_raw = pygame.image.load("medal_bronze.png")
+medal_bronze_img_raw = pygame.image.load(BACKGROUND_DIR / "medal_bronze.png")
 medal_bronze_img = pygame.transform.scale(medal_bronze_img_raw,(50,50))
-medal_gold_img_raw = pygame.image.load("medal_gold.png")
+medal_gold_img_raw = pygame.image.load(BACKGROUND_DIR / "medal_gold.png")
 medal_gold_img = pygame.transform.scale(medal_gold_img_raw,(50,50))
 
 
