@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# IDE / Editor
+.vscode/
+.idea/
+.kombai/
+
+# OS junk files
+.DS_Store
+Thumbs.db
+
+# Game save data (tuỳ chọn, xem ghi chú bên dưới)
+# assets/highscore.txt

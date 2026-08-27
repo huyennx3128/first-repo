@@ -1,56 +1,165 @@
-<h1 align="center">Flappy Bird</h1>
+<div align="center">
 
-![GitHub Repo stars](https://img.shields.io/github/stars/your-username/flappy-bird-python?style=social) ![GitHub forks](https://img.shields.io/github/forks/your-username/flappy-bird-python?style=social) ![License](https://img.shields.io/badge/license-MIT-green.svg)
+# 🐤 Flappy Bird — Python & Pygame Edition
 
-## Introduction
+### A classic Flappy Bird clone rebuilt from scratch in Python using Pygame
 
-Here is my python source code for Flappy Bird - a clone of the classic arcade game. With my code, you could:
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Pygame](https://img.shields.io/badge/Pygame-2.5-green?logo=pygame&logoColor=white)](https://www.pygame.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/<username>/<repo>?style=social)](https://github.com/<username>/<repo>/stargazers)
+[![Forks](https://img.shields.io/github/forks/<username>/<repo>?style=social)](https://github.com/<username>/<repo>/network/members)
+[![Issues](https://img.shields.io/github/issues/<username>/<repo>)](https://github.com/<username>/<repo>/issues)
+[![Last Commit](https://img.shields.io/github/last-commit/<username>/<repo>)](https://github.com/<username>/<repo>/commits)
 
-* Run a fully playable 2D game on your machine
-* Automatically save and track your highest score
-* Easily customize sprites and sounds using the organized `assets` folder
+</div>
 
-## Game App
+---
 
-In order to play this game, you need to install Python and Pygame on your computer. When the game starts, you will control a bird, guiding it through gaps between green pipes. Each successfully passed pipe earns 1 point. The game ends if the bird collides with a pipe or hits the ground.
+## 📖 Introduction
 
-**Controls:**
-* Press **Spacebar** to flap your wings and fly up.
+This is a Flappy Bird clone written entirely in **Python** using the **Pygame** library. The bird auto-falls due to gravity, and the player must tap to keep it airborne while avoiding pipes to score points — just like the original mobile classic, rebuilt from the ground up as a personal coding project.
 
-## Installation
+---
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/your-username/flappy-bird-python.git
-   cd flappy-bird-python
-   ```
+## 🎬 Demo
 
-2. **Install requirements:**
-   ```bash
-   pip install pygame
-   ```
+<div align="center">
 
-3. **Run the game:**
-   ```bash
-   python bird.py
-   ```
+![Gameplay Demo](docs/demo.gif)
 
-## Directory Structure
+*Main gameplay loop — flap, dodge pipes, score points.*
 
-```text
-FLAPPY BIRD/
-├── assets/             # Contains all game resources
-│   ├── audios/         
-│   ├── backgrounds/    
-│   ├── bird_images/    
-│   ├── messages/       
-│   ├── number_images/  
-│   └── pipes/          
-├── highscore.txt       
-├── LICENSE             
-├── README.md           
-└── bird.py             
+</div>
+
+---
+
+## ✨ Features
+
+- 🎮 Simple one-button control — smooth and responsive
+- 🌗 **Right-click to switch weather/background** (day ↔ night)
+- 🏆 Real-time scoring with medal rewards (bronze/gold)
+- 💾 High score saved persistently to a local `highscore.txt` file
+- 💥 Precise collision detection between bird and pipes
+- 🔊 Full sound effects (flap, hit, die, point, swoosh)
+- 🖼️ Pixel-art style graphics with animated bird flap frames
+
+## 🖼️ More Screens
+
+<div align="center">
+
+| Day Mode | Night Mode | Game Over |
+|---|---|---|
+| ![Day mode](docs/day.png) | ![Night mode](docs/night.png) | ![Game over](docs/game_over.png) |
+
+</div>
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.x | Core programming language |
+| Pygame | Rendering, input handling, sound, and the game loop |
+
+## 📂 Project Structure
+
 ```
-README-v3.md
-Displaying README-v3.md.
+FlappyBird-Python/
+├── assets/
+│   ├── audios/
+│   │   ├── die.wav
+│   │   ├── hit.wav
+│   │   ├── point.wav
+│   │   ├── swoosh.wav
+│   │   └── wing.wav
+│   ├── backgrounds/
+│   │   ├── background-day.png
+│   │   ├── background-night.png
+│   │   ├── base.png
+│   │   ├── medal_bronze.png
+│   │   ├── medal_gold.png
+│   │   └── panel_score.png
+│   ├── bird_images/
+│   │   ├── flappy_bird_icon.png
+│   │   ├── yellowbird-downflap.png
+│   │   ├── yellowbird-midflap.png
+│   │   └── yellowbird-upflap.png
+│   ├── messages/
+│   │   ├── gameover.png
+│   │   ├── message.png
+│   │   └── prompt.png
+│   ├── number_images/
+│   │   ├── 0.png … 9.png
+│   │   └── number_small_0.png … number_small_9.png
+│   ├── pipes/
+│   │   ├── head-pipe1.png
+│   │   ├── head-pipe2.png
+│   │   ├── pipe-green1.png
+│   │   └── pipe-green2.png
+│   └── highscore.txt
+├── docs/
+│   ├── demo.gif
+│   ├── day.png
+│   ├── night.png
+│   └── game_over.png
+├── assets_loader.py
+├── bird.py
+├── entities.py
+├── game.py
+├── game_config.py
+├── LICENSE
+└── README.md
+```
 
+## ⚙️ Installation & Run
+
+**Step 1 — Clone the repository**
+```bash
+git clone https://github.com/<username>/<repo>.git
+cd <repo>
+```
+
+**Step 2 — Install dependencies**
+```bash
+pip install pygame
+```
+
+**Step 3 — Run the game**
+```bash
+python game.py
+```
+
+## 🎮 Controls
+
+| Key / Action | Function |
+|---|---|
+| `Space` | Flap / jump |
+| Right-click | Switch background weather (day ↔ night) |
+| `Esc` | Quit the game |
+
+## 🗺️ Roadmap
+
+- [ ] Custom bird colors (multiple skins to choose from)
+- [ ] Custom pipe colors/themes
+- [ ] More UI themes beyond day/night
+- [ ] Global leaderboard instead of local `highscore.txt`
+- [ ] Difficulty settings (pipe gap, speed)
+
+---
+
+## 🙏 Acknowledgments
+
+- **Nguyễn Hà Đông** — creator of the original *Flappy Bird*, whose game inspired this entire project.
+- **Dũng Lại Lập Trình** — for the programming guidance and mentorship that made this project possible.
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+<div align="center">
+
+⭐ If you enjoyed this project, consider giving it a star! ⭐
+
+</div>
